@@ -1,0 +1,495 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Приглашение для Джамили</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@500;700;800&family=Playfair+Display:ital,wght@0,500;1,700&display=swap">
+<style>
+/* Layout: one phone-sized card at a time, a pink panel with the bunny on top and the question below, like a paper invitation. Committed to one look (blush, wine, gold). */
+:root {
+  --blush: #fbdde4;
+  --blush-deep: #f4b6c8;
+  --card: #fff8f9;
+  --pink: #d93f78;
+  --pink-soft: #f7c9d8;
+  --wine: #4a1226;
+  --wine-2: #6b1d3a;
+  --gold: #e3c276;
+  --ink: #3a1220;
+  --ink-soft: #85505f;
+  --font-display: "Marck Script", "Segoe Script", cursive;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ticket: "Playfair Display", Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--blush);
+  background-image: radial-gradient(circle at 20% 0%, #fff0f3 0, transparent 55%), radial-gradient(circle at 90% 100%, var(--blush-deep) 0, transparent 50%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  padding-block: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+#app { width: 100%; max-width: 440px; margin: 0 auto; position: relative; }
+.screen { animation: enter .5s ease both; }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* --- envelope screen --- */
+.intro { text-align: center; padding-top: 6px; }
+.intro h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 11vw, 3.3rem); line-height: 1.05; margin: 0 0 4px; color: var(--pink); text-wrap: balance; }
+.intro p { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.stage { position: relative; height: 470px; margin-top: 8px; }
+.polaroid { position: absolute; width: 138px; padding: 7px 7px 26px; background: #fffdfb; border-radius: 3px; box-shadow: 0 8px 22px rgba(74,18,38,.22); transition: transform .9s cubic-bezier(.5,0,.2,1), opacity .9s; }
+.polaroid img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 2px; }
+.polaroid.a { left: 4%; top: 6px; transform: rotate(-9deg); }
+.polaroid.b { right: 2%; top: 22px; transform: rotate(8deg); }
+.polaroid.c { left: 50%; top: 310px; margin-left: -69px; transform: rotate(-3deg); z-index: 0; }
+.polaroid.b img { object-position: 50% 50%; }
+.envelope { position: absolute; left: 50%; top: 150px; width: 300px; height: 190px; margin-left: -150px; z-index: 2; perspective: 900px; }
+.env-back { position: absolute; inset: 0; background: #f2a9bf; border-radius: 8px; box-shadow: 0 14px 30px rgba(74,18,38,.28); }
+.letter { position: absolute; left: 16px; right: 16px; top: 10px; height: 170px; background: #fffaf6; border-radius: 6px; padding: 18px 16px; text-align: center; font-family: var(--font-display); font-size: 1.5rem; color: var(--wine); transition: transform .8s .35s ease; display: grid; place-items: center; line-height: 1.15; }
+.env-front { position: absolute; inset: 0; border-radius: 8px; background:
+  linear-gradient(to top right, transparent 49.5%, #ec8fab 50%) left / 52% 100% no-repeat,
+  linear-gradient(to top left, transparent 49.5%, #ec8fab 50%) right / 52% 100% no-repeat,
+  linear-gradient(to top, #f08fae 0 58%, transparent 58%); pointer-events: none; }
+.env-front::after { content: ""; position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(to bottom, transparent 55%, rgba(255,255,255,.18)); }
+.flap { position: absolute; left: 0; right: 0; top: 0; height: 110px; background: #e77f9f; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s ease, z-index 0s .35s; z-index: 4; }
+.seal { position: absolute; left: 50%; top: 82px; width: 66px; height: 66px; margin: -4px 0 0 -33px; border: 0; padding: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ee5b6e, #a8122f 70%); box-shadow: 0 4px 10px rgba(74,18,38,.5), inset 0 0 0 4px rgba(255,255,255,.12); z-index: 6; cursor: pointer; display: grid; place-items: center; color: #ffd9de; animation: pulse 1.8s infinite; }
+.seal svg { width: 30px; height: 30px; }
+.seal:focus-visible, .btn:focus-visible, .pick:focus-visible, .field input:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+.hint { position: absolute; left: 0; right: 0; top: 355px; text-align: center; color: var(--ink-soft); font-weight: 800; letter-spacing: .02em; z-index: 3; opacity: 0; }
+.opened .flap { transform: rotateX(180deg); z-index: 1; }
+.opened .letter { transform: translateY(-120px); }
+.opened .seal { opacity: 0; transition: opacity .2s; animation: none; pointer-events: none; }
+.opened .polaroid.a { transform: translate(-130px, -40px) rotate(-30deg); opacity: 0; }
+.opened .polaroid.b { transform: translate(130px, -40px) rotate(30deg); opacity: 0; }
+.opened .polaroid.c { transform: translateY(80px); opacity: 0; }
+
+/* --- question cards --- */
+.card { background: var(--card); border-radius: 30px; overflow: hidden; box-shadow: 0 18px 44px rgba(74,18,38,.2); }
+.card .top { background: linear-gradient(to bottom, #f6bfd0, #fbdbe5); padding: 22px 20px 4px; display: grid; place-items: center; min-height: 250px; }
+.card .top svg { width: min(230px, 62vw); height: auto; display: block; filter: drop-shadow(0 6px 8px rgba(74,18,38,.12)); }
+.card .top.duo { display: flex; justify-content: center; align-items: flex-end; gap: 0; }
+.card .top.duo svg { width: min(165px, 44vw); }
+.card .top.duo svg + svg { transform: scaleX(-1); margin-left: -14px; }
+.card .bottom { padding: 22px 22px 24px; display: grid; gap: 14px; }
+.card h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 800; text-wrap: balance; }
+.card h2.script { font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; color: var(--wine); }
+.card p.sub { margin: 0; color: var(--ink-soft); font-weight: 600; }
+.choices { position: relative; height: 132px; }
+.btn { font: inherit; font-weight: 800; border: 0; border-radius: 16px; padding: 15px 22px; cursor: pointer; background: var(--pink); color: #fff; box-shadow: 0 6px 0 #a42658; transition: transform .12s, box-shadow .12s; width: 100%; font-size: 1.05rem; }
+.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #a42658; }
+.btn.ghost { background: #fff; color: var(--ink-soft); box-shadow: inset 0 0 0 2px var(--pink-soft); }
+.btn.ghost:active { box-shadow: inset 0 0 0 2px var(--pink-soft); }
+.btn.gold { background: var(--wine); color: var(--gold); box-shadow: 0 6px 0 #26000f; }
+.btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+#yes { position: absolute; left: 0; top: 0; width: 52%; transform-origin: left center; transition: transform .25s; }
+#no { position: absolute; right: 0; top: 0; width: 38%; transition: transform .22s cubic-bezier(.3,1.5,.5,1); z-index: 3; font-size: .95rem; padding-inline: 8px; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 800; font-size: .85rem; color: var(--ink-soft); letter-spacing: .04em; text-transform: uppercase; }
+.field input { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--pink-soft); border-radius: 14px; padding: 13px 14px; width: 100%; min-width: 0; }
+.row2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pick { position: relative; font: inherit; border: 2px solid var(--pink-soft); background: #fff; border-radius: 20px; padding: 14px 8px 12px; cursor: pointer; display: grid; justify-items: center; gap: 6px; color: var(--ink); font-weight: 800; transition: transform .15s, background .15s, border-color .15s; }
+.pick .em { font-size: 2.6rem; line-height: 1; }
+.pick[aria-pressed="true"] { background: #fde3ec; border-color: var(--pink); transform: scale(1.03); }
+.pick[aria-pressed="true"]::after { content: "♥"; position: absolute; top: 6px; right: 10px; color: var(--pink); }
+.count { text-align: center; color: var(--ink-soft); font-weight: 700; font-size: .9rem; }
+
+/* --- ticket screen --- */
+.final h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 9vw, 2.6rem); color: var(--pink); text-align: center; margin: 4px 0 2px; line-height: 1.1; }
+.final .lead { text-align: center; margin: 0 0 16px; color: var(--ink-soft); font-weight: 700; }
+#ticket { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(74,18,38,.35)); }
+.actions { display: grid; gap: 12px; margin-top: 20px; }
+.actions a.btn { text-decoration: none; text-align: center; display: block; }
+.memo { text-align: center; color: var(--ink-soft); font-weight: 700; min-height: 1.4em; margin: 0; font-size: .9rem; }
+.gallery { margin-top: 26px; text-align: center; }
+.gallery h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; margin: 0 0 12px; color: var(--wine); }
+.strip { display: flex; justify-content: center; gap: 10px; }
+.strip .polaroid { position: static; width: 31%; padding: 5px 5px 18px; }
+.strip .polaroid img { height: 120px; }
+.strip .polaroid:nth-child(1) { transform: rotate(-4deg); }
+.strip .polaroid:nth-child(2) { transform: rotate(2deg) translateY(6px); }
+.strip .polaroid:nth-child(3) { transform: rotate(-2deg); }
+.sheet { position: fixed; inset: 0; background: rgba(40,6,20,.82); z-index: 50; display: grid; place-items: center; padding: 20px; overflow: auto; }
+.sheet .in { width: 100%; max-width: 380px; display: grid; gap: 14px; text-align: center; color: #fff; font-weight: 700; }
+.sheet img { width: 100%; border-radius: 14px; display: block; }
+.heart-fx { position: fixed; bottom: -30px; pointer-events: none; z-index: 40; color: var(--pink); animation: rise 3.2s ease-in forwards; }
+@keyframes rise { to { transform: translateY(-105vh) rotate(var(--r, 20deg)); opacity: 0; } }
+
+#app { z-index: 1; }
+.card { background: var(--card); }
+
+/* --- письмо --- */
+.kicker { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; color: var(--ink-soft); }
+.note { display: grid; gap: 14px; }
+.note .ln { opacity: 0; animation: enter .9s ease both; animation-delay: var(--d, 0s); }
+.note p { margin: 0; font-size: 1.12rem; line-height: 1.6; font-weight: 600; }
+.note h2.script { font-size: 2.1rem; line-height: 1.1; }
+
+
+/* --- письмо, которое выезжает из конверта --- */
+.kicker { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; color: var(--ink-soft); }
+.pull { position: relative; padding-top: 24px; clip-path: inset(-60px -30px 0 -30px); }
+.paper { position: relative; z-index: 1; background: #fffaf6; border-radius: 10px; width: 90%; margin: 0 auto; padding: 26px 22px 190px; display: grid; gap: 14px; box-shadow: 0 10px 28px rgba(74,18,38,.2); animation: pullup 1.9s cubic-bezier(.2,.7,.2,1) both; }
+.paper h2.script { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 2.3rem; line-height: 1.1; color: var(--pink); }
+.paper p { margin: 0; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.35; font-weight: 400; color: var(--wine); }
+.paper .kicker { font-family: var(--font-display); text-transform: none; letter-spacing: 0; font-size: 1.25rem; font-weight: 400; }
+.paper .ln { opacity: 0; animation: enter .9s ease both; animation-delay: var(--d, 0s); }
+@keyframes pullup { from { transform: translateY(380px); } to { transform: none; } }
+.pocket { position: relative; width: 100%; height: 200px; margin: -160px auto 0; }
+.pocket .env-back { z-index: 0; }
+.pocket .env-front { z-index: 2; }
+.pocket .flap { z-index: 0; transform: rotateX(180deg); transition: none; }
+.after { margin-top: 22px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--pink-soft); padding: 5px; border-radius: 16px; }
+.tab { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: 11px 8px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.tab[aria-selected="true"] { background: #fff; color: var(--pink); box-shadow: 0 2px 8px rgba(74,18,38,.15); }
+.tab:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .paper .ln, .paper { animation: none !important; opacity: 1; }
+
+  .screen, .seal, .heart-fx { animation: none !important; }
+  .flap, .letter, .polaroid, #no, #yes { transition: none !important; }
+}
+</style>
+
+<div id="app"></div>
+
+<script>
+/* ===== Настройки: меняй тут ===== */
+const HER = "Джамиля";
+const OPTIONS = [
+  { id: "pizza",  em: "🍕", name: "Пицца" },
+  { id: "sushi",  em: "🍣", name: "Суши" },
+  { id: "bbq",    em: "🍢", name: "Шашлык" },
+  { id: "burger", em: "🍔", name: "Бургер" },
+  { id: "icecream", em: "🍦", name: "Мороженое" },
+  { id: "cake",   em: "🍰", name: "Тортик" },
+  { id: "movie",  em: "🎬", name: "Кино" },
+  { id: "walk",   em: "🌆", name: "Прогулка" }
+];
+const HOME_OPTIONS = [
+  { id: "hmovie",  em: "🍿", name: "Фильм дома" },
+  { id: "cook",    em: "🍳", name: "Готовим вместе" },
+  { id: "board",   em: "🎲", name: "Настолки" },
+  { id: "tea",     em: "🫖", name: "Чай и плед" },
+  { id: "candles", em: "🕯️", name: "Свечи и музыка" },
+  { id: "massage", em: "💆", name: "Массаж" },
+  { id: "games",   em: "🎮", name: "Приставка" },
+  { id: "sweets",  em: "🍫", name: "Сладости" }
+];
+const ALL_OPTS = OPTIONS.concat(HOME_OPTIONS);
+const MAX_PICKS = 10;
+const PHOTOS = ["img/p1.jpg", "img/p2.jpg", "img/p3.jpg"];
+/* ================================= */
+
+const app = document.getElementById("app");
+const state = { date: "", time: "19:00", picks: new Set(), tab: "home" };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function heartPath(cls) { return `<svg class="${cls || ""}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.1 3 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3 1.7-1.9 3.4-3 5.4-3 3.6 0 5.7 3.6 4.2 7.2C19.500 16.400 12 21 12 21z"/></svg>`; }
+
+function bunny(mood, withHeart = true) {
+  const ink = "#3a1220", cream = "#fffaf4", edge = "#e7c5cb", pk = "#f6a3bb";
+  let eyes, mouth, extra = "";
+  if (mood === "happy") {
+    eyes = `<path d="M70 90q9-11 18 0M112 90q9-11 18 0" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
+    mouth = `<path d="M91 106q9 11 18 0" fill="#e0587f" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`;
+  } else if (mood === "sad") {
+    eyes = `<circle cx="80" cy="90" r="7" fill="${ink}"/><circle cx="120" cy="90" r="7" fill="${ink}"/><circle cx="82.500" cy="87" r="2.500" fill="#fff"/><circle cx="122.500" cy="87" r="2.500" fill="#fff"/><path d="M68 78l16 5M132 78l-16 5" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+    mouth = `<path d="M92 113q8-8 16 0" fill="none" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/>`;
+  } else if (mood === "shy") {
+    eyes = `<circle cx="80" cy="90" r="7" fill="${ink}"/><circle cx="120" cy="90" r="7" fill="${ink}"/><circle cx="82.500" cy="87" r="2.500" fill="#fff"/><circle cx="122.500" cy="87" r="2.500" fill="#fff"/>`;
+    mouth = `<path d="M94 106q6 6 12 0" fill="none" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/>`;
+    extra = `<path d="M100 134l-16-9v18zM100 134l16-9v18z" fill="#e0457b"/><circle cx="100" cy="134" r="5" fill="#c1325f"/>`;
+  } else {
+    eyes = `<circle cx="80" cy="90" r="7" fill="${ink}"/><circle cx="120" cy="90" r="7" fill="${ink}"/><circle cx="82.500" cy="87" r="2.500" fill="#fff"/><circle cx="122.500" cy="87" r="2.500" fill="#fff"/>`;
+    mouth = `<path d="M92 105q8 8 16 0" fill="none" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/>`;
+  }
+  const heart = withHeart ? `<path d="M100 186C62 160 66 132 86 132c8 0 12 4 14 9 2-5 6-9 14-9 20 0 24 28-14 54z" fill="#ec4d86" stroke="#b92a5f" stroke-width="2.500" stroke-linejoin="round"/><ellipse cx="79" cy="158" rx="11" ry="9" fill="${cream}" stroke="${edge}" stroke-width="2.500"/><ellipse cx="121" cy="158" rx="11" ry="9" fill="${cream}" stroke="${edge}" stroke-width="2.500"/>` : "";
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Зайка">
+    <g transform="rotate(-9 72 40)"><ellipse cx="72" cy="36" rx="15" ry="38" fill="${cream}" stroke="${edge}" stroke-width="3"/><ellipse cx="72" cy="40" rx="7" ry="26" fill="${pk}"/></g>
+    <g transform="rotate(9 128 40)"><ellipse cx="128" cy="36" rx="15" ry="38" fill="${cream}" stroke="${edge}" stroke-width="3"/><ellipse cx="128" cy="40" rx="7" ry="26" fill="${pk}"/></g>
+    <ellipse cx="100" cy="162" rx="44" ry="32" fill="${cream}" stroke="${edge}" stroke-width="3"/>
+    <ellipse cx="100" cy="94" rx="56" ry="46" fill="${cream}" stroke="${edge}" stroke-width="3"/>
+    ${eyes}
+    <ellipse cx="64" cy="106" rx="10" ry="6.500" fill="#f8b3c4" opacity=".85"/><ellipse cx="136" cy="106" rx="10" ry="6.500" fill="#f8b3c4" opacity=".85"/>
+    <path d="M95 98h10l-5 6z" fill="#e0587f"/>${mouth}${extra}${heart}</svg>`;
+}
+
+function show(html, key) {
+  app.innerHTML = `<section class="screen" data-k="${key}">${html}</section>`;
+  scrollTo({ top: 0, behavior: "auto" });
+}
+
+function burst(n = 14) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.className = "heart-fx";
+    s.innerHTML = heartPath();
+    const size = 16 + Math.random() * 26;
+    s.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;animation-delay:${Math.random() * .9}s;animation-duration:${2.6 + Math.random() * 1.6}s;--r:${(Math.random() * 60 - 30) | 0}deg;opacity:${.55 + Math.random() * .45}`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 5200);
+  }
+}
+
+
+
+/* письмо выезжает из конверта */
+function screenLetter() {
+  show(`<div class="pull">
+      <article class="paper">
+        <span class="kicker ln" style="--d:1.2s">Письмо для тебя</span>
+        <h2 class="script ln" style="--d:1.6s">Джамиля, дорогая, я очень сильно тебя люблю.</h2>
+        <p class="ln" style="--d:2.7s">Да, в последнее время мы часто ссоримся, устаём и иногда думаем о плохом. Но, честно, я считаю, что всё это совсем неважно, ведь мы с тобой любим друг друга, и я уверен, что обязательно со всем справимся. ❤️</p>
+      <button class="btn ln" id="toAsk" style="--d:3.6s;margin-top:6px">Дальше ♥</button>
+      </article>
+      <div class="pocket"><div class="env-back"></div><div class="env-front"></div><div class="flap"></div></div>
+    </div>
+`, "letter");
+  burst(6);
+  document.getElementById("toAsk").addEventListener("click", screenAsk);
+}
+
+/* 0. конверт */
+function screenEnvelope() {
+  show(`
+    <div class="intro"><h1>${HER}, тебе письмо</h1><p>Нажми на печать</p></div>
+    <div class="stage" id="stage">
+      <figure class="polaroid a" style="margin:0"><img src="${PHOTOS[2]}" alt="Фото"></figure>
+      <figure class="polaroid b" style="margin:0"><img src="${PHOTOS[0]}" alt="Фото"></figure>
+      <figure class="polaroid c" style="margin:0"><img src="${PHOTOS[1]}" alt="Фото"></figure>
+      <div class="envelope">
+        <div class="env-back"></div>
+        <div class="letter">Для тебя,<br>${HER} ♥</div>
+        <div class="env-front"></div>
+        <div class="flap"></div>
+        <button class="seal" id="seal" aria-label="Открыть письмо">${heartPath()}</button>
+      </div>
+    </div>`, "env");
+  document.getElementById("seal").addEventListener("click", () => {
+    document.getElementById("stage").classList.add("opened");
+    burst(10);
+    setTimeout(screenLetter, reduce ? 0 : 1500);
+  }, { once: true });
+}
+
+/* 1. вопрос Да / Нет */
+function screenAsk() {
+  show(`<div class="card">
+    <div class="top">${bunny("heart")}</div>
+    <div class="bottom">
+      <h2>${HER}, хочешь сходить со мной на свидание?</h2>
+      <div class="choices" id="choices">
+        <button class="btn" id="yes">Да ♥</button>
+        <button class="btn ghost" id="no">Нет</button>
+      </div>
+    </div></div>`, "ask");
+  const yes = document.getElementById("yes"), no = document.getElementById("no"), box = document.getElementById("choices");
+  const topBunny = app.querySelector(".top");
+  const labels = ["Нет", "Точно?", "Подумай", "Ну пожалуйста", "Не-а", "Ты чего"];
+  let tries = 0;
+  const dodge = (e) => {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    tries++;
+    no.textContent = labels[tries % labels.length];
+    const bw = box.clientWidth, nw = no.offsetWidth;
+    const low = tries % 2 === 1;
+    const dx = low ? -Math.random() * (bw - nw) : 0;
+    no.style.transform = `translate(${dx}px, ${low ? 76 : 0}px)`;
+    yes.style.transform = `scale(${Math.min(1.15, 1 + tries * 0.03)})`;
+    if (tries === 4) topBunny.innerHTML = bunny("sad");
+  };
+  no.addEventListener("pointerenter", dodge);
+  no.addEventListener("pointerdown", dodge);
+  no.addEventListener("click", dodge);
+  yes.addEventListener("click", () => { burst(8); screenWhen(); });
+}
+
+/* 3. когда */
+function pad(n) { return String(n).padStart(2, "0"); }
+function ymd(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function screenWhen() {
+  const now = new Date();
+  const d = new Date(now); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
+  if (!state.date) state.date = ymd(d);
+  show(`<div class="card">
+    <div class="top duo">${bunny("happy", false)}${bunny("happy", false)}</div>
+    <div class="bottom">
+      <h2 class="script">Итак… когда ты свободна?</h2>
+      <div class="row2">
+        <div class="field"><label for="date">Дата</label><input type="date" id="date" min="${ymd(now)}" value="${state.date}"></div>
+        <div class="field"><label for="time">Время</label><input type="time" id="time" value="${state.time}"></div>
+      </div>
+      <button class="btn" id="next">Выбрать дату</button>
+    </div></div>`, "when");
+  const date = document.getElementById("date"), time = document.getElementById("time"), next = document.getElementById("next");
+  const check = () => { next.disabled = !date.value || !time.value; };
+  date.addEventListener("input", () => { state.date = date.value; check(); });
+  time.addEventListener("input", () => { state.time = time.value; check(); });
+  check();
+  next.addEventListener("click", screenPick);
+}
+
+/* 4. что хочешь */
+function screenPick() {
+  show(`<div class="card"><div class="bottom">
+      <h2 class="script" style="font-size:2.1rem">Что ты хочешь?</h2>
+      <p class="sub" style="margin-top:-8px">Выбери всё, что тебе в кайф</p>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="home">🏠 Дома</button>
+        <button class="tab" role="tab" data-tab="out">🌆 Вне дома</button>
+      </div>
+      <div class="picks" id="picks"></div>
+      <div class="count" id="count"></div>
+      <button class="btn" id="done">Продолжить →</button>
+    </div></div>`, "pick");
+  const grid = document.getElementById("picks"), done = document.getElementById("done"), count = document.getElementById("count");
+  const upd = () => { count.textContent = state.picks.size ? `Выбрано: ${state.picks.size}` + (state.picks.size >= MAX_PICKS ? " (максимум)" : "") : "Выбери хотя бы одно"; done.disabled = !state.picks.size; };
+  const draw = () => {
+    app.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === state.tab));
+    const list = state.tab === "home" ? HOME_OPTIONS : OPTIONS;
+    grid.innerHTML = list.map(o => `<button class="pick" data-id="${o.id}" aria-pressed="${state.picks.has(o.id)}"><span class="em">${o.em}</span>${o.name}</button>`).join("");
+    grid.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
+      const id = b.dataset.id;
+      if (state.picks.has(id)) state.picks.delete(id);
+      else if (state.picks.size < MAX_PICKS) state.picks.add(id);
+      b.setAttribute("aria-pressed", state.picks.has(id));
+      upd();
+    }));
+  };
+  app.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { state.tab = t.dataset.tab; draw(); }));
+  draw(); upd();
+  done.addEventListener("click", screenTicket);
+}
+
+/* 5. билет */
+function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+function drawTicket(cv) {
+  const W = 800, H = 1120, c = cv.getContext("2d");
+  cv.width = W; cv.height = H;
+  const dt = new Date(state.date + "T" + (state.time || "19:00"));
+  const dateTxt = dt.toLocaleDateString("ru-RU", { day: "numeric", month: "long" }).toUpperCase();
+  const wd = dt.toLocaleDateString("ru-RU", { weekday: "long" }).toUpperCase();
+  const num = 100000 + Math.floor(rng(dt.getTime() / 60000 | 0)() * 899999);
+  const gold = "#d9bd85", cream = "#fbeedd", dim = "rgba(251,238,221,.65)";
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#5b2038"); g.addColorStop(1, "#3f1527");
+  c.fillStyle = g; rr(c, 0, 0, W, H, 36); c.fill();
+  c.strokeStyle = "rgba(217,189,133,.5)"; c.lineWidth = 2; rr(c, 26, 26, W - 52, H - 52, 22); c.stroke();
+  c.textAlign = "left";
+  c.fillStyle = gold; c.font = "700 18px Nunito, sans-serif"; c.letterSpacing = "3px";
+  c.fillText("ДЛЯ ОДНОГО СВИДАНИЯ", 70, 96);
+  c.textAlign = "right"; c.fillText("№ " + num, W - 70, 96); c.textAlign = "left"; c.letterSpacing = "0px";
+  // заголовок
+  c.fillStyle = cream; c.font = "italic 700 72px 'Playfair Display', Georgia, serif";
+  c.fillText("Билет", 70, 215); c.fillText("на свидание", 70, 295);
+  // мягкая печать с сердечком
+  c.fillStyle = "rgba(217,189,133,.9)"; c.beginPath(); c.arc(690, 200, 50, 0, 7); c.fill();
+  c.fillStyle = "#4a1a2e"; c.font = "54px serif"; c.textAlign = "center"; c.fillText("♥", 690, 220); c.textAlign = "left";
+  c.fillStyle = gold; c.font = "800 20px Nunito, sans-serif"; c.letterSpacing = "3px";
+  c.fillText("НА ДВОИХ · ADMIT TWO", 70, 352); c.letterSpacing = "0px";
+  c.fillStyle = cream; c.font = "600 30px Nunito, sans-serif";
+  c.fillText("Гость: " + HER, 70, 402);
+  c.fillStyle = "rgba(217,189,133,.45)"; for (let x = 70; x < W - 60; x += 14) c.fillRect(x, 436, 6, 2);
+  // дата и время
+  c.fillStyle = gold; c.font = "800 18px Nunito, sans-serif"; c.letterSpacing = "3px";
+  c.fillText("ДАТА", 70, 486); c.fillText("ВРЕМЯ", 520, 486); c.letterSpacing = "0px";
+  c.fillStyle = cream; let fs = 56; c.font = `italic 700 ${fs}px 'Playfair Display', Georgia, serif`;
+  while (c.measureText(dateTxt).width > 420 && fs > 30) { fs -= 2; c.font = `italic 700 ${fs}px 'Playfair Display', Georgia, serif`; }
+  c.fillText(dateTxt, 70, 552);
+  c.font = "italic 700 56px 'Playfair Display', Georgia, serif"; c.fillText(state.time || "19:00", 520, 552);
+  c.fillStyle = dim; c.font = "700 21px Nunito, sans-serif"; c.fillText(wd, 70, 592);
+  // программа
+  c.fillStyle = gold; c.font = "800 18px Nunito, sans-serif"; c.letterSpacing = "3px"; c.fillText("ПРОГРАММА ВЕЧЕРА", 70, 664); c.letterSpacing = "0px";
+  const many = state.picks.size > 7, cf = many ? 23 : 27, step = many ? 56 : 66, ch = many ? 44 : 52;
+  c.font = `700 ${cf}px Nunito, sans-serif`;
+  let x = 70, y = 716;
+  ALL_OPTS.filter(o => state.picks.has(o.id)).forEach(o => {
+    const t = o.em + " " + o.name, w = c.measureText(t).width + 34;
+    if (x + w > W - 70) { x = 70; y += step; }
+    c.fillStyle = "rgba(217,189,133,.10)"; rr(c, x, y - ch + 14, w, ch, ch / 2); c.fill();
+    c.strokeStyle = "rgba(217,189,133,.6)"; c.lineWidth = 1.5; rr(c, x, y - ch + 14, w, ch, ch / 2); c.stroke();
+    c.fillStyle = cream; c.fillText(t, x + 17, y); x += w + 12;
+  });
+  // перфорация
+  const py = 888;
+  c.fillStyle = "rgba(217,189,133,.5)"; for (let xx = 56; xx < W - 50; xx += 14) c.fillRect(xx, py, 6, 2);
+  c.globalCompositeOperation = "destination-out";
+  c.beginPath(); c.arc(0, py + 1, 26, 0, 7); c.fill(); c.beginPath(); c.arc(W, py + 1, 26, 0, 7); c.fill();
+  c.globalCompositeOperation = "source-over";
+  // штрихкод и QR, приглушённые
+  const r = rng(num); let bx = 70;
+  c.fillStyle = "rgba(251,238,221,.8)";
+  while (bx < 430) { const w = 2 + Math.floor(r() * 4); c.fillRect(bx, 930, w, 100); bx += w + 3 + Math.floor(r() * 4); }
+  c.fillStyle = dim; c.font = "700 16px Nunito, sans-serif"; c.fillText("№ " + num, 70, 1058);
+  const n = 21, cell = 5, qx = W - 70 - n * cell - 12, qy = 934;
+  c.fillStyle = "rgba(251,238,221,.9)"; rr(c, qx - 9, qy - 9, n * cell + 18, n * cell + 18, 10); c.fill();
+  c.fillStyle = "#3f1527";
+  const fin = (fx, fy) => { c.fillRect(qx + fx * cell, qy + fy * cell, 7 * cell, 7 * cell); c.fillStyle = "rgba(251,238,221,.95)"; c.fillRect(qx + (fx + 1) * cell, qy + (fy + 1) * cell, 5 * cell, 5 * cell); c.fillStyle = "#3f1527"; c.fillRect(qx + (fx + 2) * cell, qy + (fy + 2) * cell, 3 * cell, 3 * cell); };
+  fin(0, 0); fin(n - 7, 0); fin(0, n - 7);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const inF = (i < 8 && j < 8) || (i > n - 9 && j < 8) || (i < 8 && j > n - 9);
+    if (!inF && r() > .52) c.fillRect(qx + i * cell, qy + j * cell, cell, cell);
+  }
+  c.fillStyle = dim; c.font = "600 17px Nunito, sans-serif"; c.textAlign = "center";
+  c.fillText("Один билет на два сердца ♥", W / 2, 1090); c.textAlign = "left";
+}
+
+function answerText() {
+  const dt = new Date(state.date + "T" + state.time);
+  const d = dt.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+  const list = ALL_OPTS.filter(o => state.picks.has(o.id)).map(o => o.name.toLowerCase()).join(", ");
+  return `${HER} сказала ДА 🐰♥ Свидание ${d} в ${state.time}. Хочу: ${list}.`;
+}
+
+function screenTicket() {
+  show(`<div class="final">
+    <h2>Рад, что ты не отказалась ♥</h2>
+    <p class="lead">Билет готов. Я за тобой заеду.</p>
+    <canvas id="ticket" role="img" aria-label="Билет на свидание"></canvas>
+    <div class="actions">
+      <button class="btn gold" id="save">Сохранить билет</button>
+      <a class="btn" id="tg" href="#" target="_blank" rel="noopener">Отправить ему ответ</a>
+      <button class="btn ghost" id="copy">Скопировать ответ</button>
+      <p class="memo" id="memo"></p>
+    </div>
+    <div class="gallery"><h3>Мы</h3><div class="strip">${PHOTOS.map(p => `<figure class="polaroid" style="margin:0"><img src="${p}" alt="Фото"></figure>`).join("")}</div></div>
+  </div>`, "ticket");
+  burst(18);
+  const cv = document.getElementById("ticket"), memo = document.getElementById("memo");
+  const paint = () => drawTicket(cv);
+  const fonts = ["italic 700 40px 'Playfair Display'", "800 20px Nunito", "700 20px Nunito", "600 20px Nunito"];
+  Promise.all(fonts.map(f => document.fonts.load(f, "Билет АБВ 123"))).then(paint, paint);
+  paint();
+  const text = answerText();
+  document.getElementById("tg").href = "https://t.me/share/url?url=" + encodeURIComponent(location.href.split("#")[0]) + "&text=" + encodeURIComponent(text);
+  document.getElementById("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(text); memo.textContent = "Скопировано, вставь в чат"; }
+    catch { memo.textContent = text; }
+  });
+  document.getElementById("save").addEventListener("click", () => {
+    paint();
+    const sheet = document.createElement("div");
+    sheet.className = "sheet";
+    sheet.innerHTML = `<div class="in"><img alt="Билет на свидание" src="${cv.toDataURL("image/png")}"><div>Зажми картинку пальцем и выбери «Сохранить в Фото»</div><button class="btn ghost" id="close">Закрыть</button></div>`;
+    document.body.appendChild(sheet);
+    sheet.querySelector("#close").addEventListener("click", () => sheet.remove());
+  });
+}
+
+screenEnvelope();
+</script>
+
+</body></html>
